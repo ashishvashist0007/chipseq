@@ -1,0 +1,60 @@
+# environment.yml
+# One conda environment for the ChIP-seq analysis (Tasks 1 to 4).
+#
+# Create:   conda env create -f environment.yml
+# Activate: conda activate chipseq-analysis
+#
+# Versions are pinned only where the analysis files record them.
+# Other versions are not recorded in those files, so they resolve to the
+# latest compatible build. After creating the environment, run
+#   conda env export --from-history > environment.lock.yml
+# or record the versions with `conda list`, then pin them here.
+#
+# Data files are not conda packages and must be downloaded separately:
+#   - GENCODE v49 annotation (gencode.v49.annotation.gtf), hg38
+#   - HOMER hg38 genome:  configureHomer.pl -install hg38
+#   - JASPAR 2024 motif database (MEME format), for MEME-ChIP -db
+#   - ENCODE hg38 blacklist (recommended, not yet applied)
+#
+# IGV is a desktop application and is not installed by this file.
+
+name: chipseq-analysis
+
+channels:
+  - conda-forge
+  - bioconda
+
+channel_priority: strict
+
+dependencies:
+  # Python and libraries used by the Task 4 script and the Python steps
+  - python
+  - numpy
+  - pandas
+  - matplotlib
+  - scipy
+
+  # Task 1: read QC (samtools quickcheck, flagstat, idxstats, stats)
+  - samtools=1.25
+
+  # Task 1: bamCoverage (CPM, 25 bp bins), multiBamSummary, plotCorrelation
+  - deeptools=3.5.6
+
+  # Task 2: peak calling with MACS3 (callpeak, input as control)
+  - macs3=3.0.4
+
+  # Tasks 2 and 4: sort, closest and distance calculations
+  - bedtools
+
+  # Task 3: HOMER findMotifsGenome.pl (known and de novo motifs)
+  - homer
+
+  # Task 3: MEME-ChIP, with STREME, TOMTOM and CentriMo
+  - meme
+
+  # Task 1 and Task 2: genome-wide plots in R, and the MACS3 fragment-length model
+  - r-base
+  - bioconductor-karyoploter
+
+  # Shell steps in the scripts (awk)
+  - gawk
